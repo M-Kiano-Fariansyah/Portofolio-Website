@@ -1,0 +1,1147 @@
+/* =========================================================
+   THE UNFINISHED JOURNEY — Core Design Tokens & Editorial CSS
+   ========================================================= */
+
+:root {
+  /* Color Palette */
+  --obsidian: #111310;
+  --obsidian-soft: #181B16;
+  --paper: #F0EFE8;
+  --acid-lime: #C4F45A;
+  --concrete: #777C83;
+  --concrete-dark: #55595E;
+
+  /* Active Adaptive Theme Variables (Default: Dark / Obsidian) */
+  --bg: var(--obsidian);
+  --bg-glass: rgba(17, 19, 16, 0.86);
+  --text: var(--paper);
+  --muted: var(--concrete);
+  --accent: var(--acid-lime);
+  --border: rgba(240, 239, 232, 0.15);
+  --border-strong: rgba(240, 239, 232, 0.28);
+  --surface-hover: rgba(240, 239, 232, 0.05);
+  --btn-invert-bg: var(--acid-lime);
+  --btn-invert-text: var(--obsidian);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-sans: 'Inter', sans-serif;
+  --font-editorial: 'Playfair Display', serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* Layout */
+  --container-max: 1600px;
+  --nav-height: 64px;
+}
+
+/* Adaptive Theme Classes */
+body.theme-obsidian {
+  --bg: var(--obsidian);
+  --bg-glass: rgba(17, 19, 16, 0.86);
+  --text: var(--paper);
+  --muted: var(--concrete);
+  --accent: var(--acid-lime);
+  --border: rgba(240, 239, 232, 0.15);
+  --border-strong: rgba(240, 239, 232, 0.28);
+  --surface-hover: rgba(240, 239, 232, 0.05);
+  --btn-invert-bg: var(--acid-lime);
+  --btn-invert-text: var(--obsidian);
+}
+
+body.theme-paper {
+  --bg: var(--paper);
+  --bg-glass: rgba(240, 239, 232, 0.88);
+  --text: var(--obsidian);
+  --muted: var(--concrete-dark);
+  --accent: var(--obsidian);
+  --border: rgba(17, 19, 16, 0.16);
+  --border-strong: rgba(17, 19, 16, 0.28);
+  --surface-hover: rgba(17, 19, 16, 0.04);
+  --btn-invert-bg: var(--obsidian);
+  --btn-invert-text: var(--paper);
+}
+
+body.theme-lime {
+  --bg: var(--acid-lime);
+  --bg-glass: rgba(196, 244, 90, 0.88);
+  --text: var(--obsidian);
+  --muted: rgba(17, 19, 16, 0.72);
+  --accent: var(--obsidian);
+  --border: rgba(17, 19, 16, 0.2);
+  --border-strong: rgba(17, 19, 16, 0.35);
+  --surface-hover: rgba(17, 19, 16, 0.06);
+  --btn-invert-bg: var(--obsidian);
+  --btn-invert-text: var(--paper);
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  min-height: 100vh;
+  transition: background-color 0.45s ease, color 0.45s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--acid-lime);
+  color: var(--obsidian);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Grain Texture Overlay */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Utility */
+.container {
+  max-width: var(--container-max);
+  width: 100%;
+  margin: 0 auto;
+  padding-left: 2.5rem;
+  padding-right: 2.5rem;
+}
+
+.font-display { font-family: var(--font-display); }
+.font-editorial { font-family: var(--font-editorial); }
+.font-mono { font-family: var(--font-mono); }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.eyebrow.muted {
+  color: var(--muted);
+}
+
+/* =========================================================
+   Navbar
+   ========================================================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  height: var(--nav-height);
+  border-bottom: 1px solid var(--border);
+  background-color: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease;
+}
+
+.nav-container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent);
+  transition: background-color 0.35s ease;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.chapter-indicator {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.lang-switch {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  border: 1px solid var(--border-strong);
+}
+
+.lang-btn {
+  padding: 0.3rem 0.65rem;
+  opacity: 0.6;
+  transition: all 0.25s ease;
+}
+
+.lang-btn:hover {
+  opacity: 1;
+}
+
+.lang-btn.active {
+  opacity: 1;
+  background-color: var(--btn-invert-bg);
+  color: var(--btn-invert-text);
+  font-weight: 500;
+}
+
+.chapters-btn {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+  padding: 0.42rem 0.9rem;
+  transition: all 0.25s ease;
+}
+
+.chapters-btn:hover {
+  background-color: var(--text);
+  color: var(--bg);
+}
+
+/* =========================================================
+   Full-Screen Chapter Overlay
+   ========================================================= */
+.chapter-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: var(--obsidian);
+  color: var(--paper);
+  overflow-y: auto;
+}
+
+.chapter-overlay[hidden] {
+  display: none;
+}
+
+.overlay-header {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 1.25rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(240, 239, 232, 0.15);
+}
+
+.overlay-title {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  color: var(--acid-lime);
+}
+
+.overlay-close-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  border: 1px solid rgba(240, 239, 232, 0.3);
+  padding: 0.42rem 0.9rem;
+  transition: all 0.25s ease;
+}
+
+.overlay-close-btn:hover {
+  background-color: var(--acid-lime);
+  color: var(--obsidian);
+  border-color: var(--acid-lime);
+}
+
+.overlay-nav {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 2.5rem;
+}
+
+.overlay-list li {
+  border-bottom: 1px solid rgba(240, 239, 232, 0.15);
+}
+
+.overlay-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.65rem 0;
+  transition: color 0.25s ease;
+}
+
+.overlay-link-left {
+  display: flex;
+  align-items: baseline;
+  gap: 2.5rem;
+}
+
+.overlay-num {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--concrete);
+  transition: color 0.25s ease;
+}
+
+.overlay-link.active .overlay-num,
+.overlay-link:hover .overlay-num {
+  color: var(--acid-lime);
+}
+
+.overlay-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 3.2rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  transition: transform 0.3s ease;
+}
+
+.overlay-link:hover .overlay-name {
+  transform: translateX(10px);
+}
+
+.overlay-link-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.overlay-desc {
+  font-size: 0.9rem;
+  color: var(--concrete);
+  max-width: 320px;
+  text-align: right;
+  line-height: 1.5;
+}
+
+.overlay-arrow {
+  color: var(--concrete);
+  transition: color 0.25s ease, transform 0.25s ease;
+  flex-shrink: 0;
+}
+
+.overlay-link:hover .overlay-arrow {
+  color: var(--acid-lime);
+  transform: translate(3px, -3px);
+}
+
+/* =========================================================
+   Shared Chapter Layout
+   ========================================================= */
+.chapter-section {
+  min-height: 100vh;
+  padding-top: 7rem;
+  padding-bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.chapter-footer-nav {
+  border-top: 1px solid var(--border);
+  margin-top: 5rem;
+}
+
+.chapter-footer-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.footer-prev-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: opacity 0.25s ease;
+}
+
+.footer-prev-link:hover {
+  opacity: 0.7;
+}
+
+.footer-next-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 0.85rem 1.35rem;
+  transition: all 0.25s ease;
+}
+
+.footer-next-link:hover {
+  background-color: var(--btn-invert-bg);
+  color: var(--btn-invert-text);
+  border-color: var(--btn-invert-bg);
+}
+
+/* =========================================================
+   Chapter 00 — The Beginning
+   ========================================================= */
+.hero-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1.25rem;
+  margin-bottom: 3.5rem;
+}
+
+.hero-headline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3rem, 8.2vw, 8.2rem);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  max-width: 1180px;
+}
+
+.hero-bottom-grid {
+  margin-top: 4.5rem;
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 2.5rem;
+  align-items: end;
+}
+
+.hero-sub {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.5rem, 2.8vw, 2.35rem);
+  line-height: 1.3;
+  margin-bottom: 1rem;
+}
+
+.hero-bilingual {
+  font-size: 1rem;
+  color: var(--muted);
+  max-width: 560px;
+  line-height: 1.6;
+}
+
+.hero-cta-wrap {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hero-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--acid-lime);
+  color: var(--obsidian);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 1.25rem 1.85rem;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.hero-cta-btn:hover {
+  background-color: var(--paper);
+  transform: translateY(-2px);
+}
+
+.hero-colophon {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+/* =========================================================
+   Chapter 01 — The Curiosity
+   ========================================================= */
+.ch01-header-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 2.5rem;
+  margin-top: 2rem;
+  margin-bottom: 4.5rem;
+  align-items: end;
+}
+
+.section-headline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 6vw, 5.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.ch01-intro {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  line-height: 1.6;
+  opacity: 0.88;
+}
+
+.accordion-list {
+  border-top: 1px solid var(--border-strong);
+}
+
+.accordion-item {
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.accordion-trigger {
+  width: 100%;
+  padding: 2rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  gap: 1.5rem;
+}
+
+.accordion-left {
+  display: flex;
+  align-items: baseline;
+  gap: 2.5rem;
+}
+
+.accordion-num {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.accordion-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.8vw, 2.3rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  transition: transform 0.25s ease;
+}
+
+.accordion-trigger:hover .accordion-title {
+  transform: translateX(8px);
+}
+
+.accordion-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem;
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
+.accordion-panel {
+  padding: 0 0 2rem 4.2rem;
+  max-width: 720px;
+  font-size: 1.08rem;
+  line-height: 1.7;
+  opacity: 0.82;
+}
+
+.accordion-panel[hidden] {
+  display: none;
+}
+
+/* =========================================================
+   Chapter 02 — The Learning Curve
+   ========================================================= */
+.section-sub {
+  color: var(--muted);
+  max-width: 580px;
+  margin-top: 1rem;
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+.timeline-grid {
+  margin-top: 4rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 2.5rem;
+}
+
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.timeline-btn {
+  text-align: left;
+  padding: 1.35rem 1.25rem;
+  border-left: 2px solid var(--border);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--muted);
+  transition: all 0.25s ease;
+}
+
+.timeline-btn:hover {
+  color: var(--text);
+  border-left-color: var(--border-strong);
+}
+
+.timeline-btn.active {
+  border-left-color: var(--acid-lime);
+  background-color: var(--surface-hover);
+  color: var(--text);
+}
+
+.timeline-btn-left {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+}
+
+.timeline-num {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.timeline-btn.active .timeline-num {
+  color: var(--acid-lime);
+}
+
+.timeline-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  font-weight: 500;
+}
+
+.timeline-phase {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+}
+
+.timeline-detail-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.timeline-card {
+  width: 100%;
+  border: 1px solid var(--border);
+  background-color: var(--obsidian-soft);
+  padding: 3.5rem;
+}
+
+.timeline-card-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: var(--acid-lime);
+  margin-bottom: 2rem;
+}
+
+.timeline-card-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+}
+
+.timeline-card-quote {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  line-height: 1.6;
+  color: rgba(240, 239, 232, 0.9);
+}
+
+/* =========================================================
+   Chapter 03 — The Laboratory
+   ========================================================= */
+.projects-grid {
+  margin-top: 4rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.project-card {
+  border: 1px solid var(--border-strong);
+  padding: 2.5rem;
+  background-color: var(--paper);
+  color: var(--obsidian);
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  text-align: left;
+  width: 100%;
+}
+
+.project-card.offset {
+  margin-top: 3rem;
+}
+
+.project-card:hover {
+  background-color: var(--obsidian);
+  color: var(--paper);
+  transform: translateY(-4px);
+}
+
+.project-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  opacity: 0.72;
+  margin-bottom: 2rem;
+}
+
+.project-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+
+.project-idea {
+  font-size: 1rem;
+  line-height: 1.6;
+  opacity: 0.82;
+  margin-bottom: 2rem;
+}
+
+.project-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(17, 19, 16, 0.2);
+}
+
+.project-card:hover .project-card-footer {
+  border-top-color: rgba(240, 239, 232, 0.2);
+}
+
+.project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.stack-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.project-cta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.project-card:hover .project-cta {
+  color: var(--acid-lime);
+}
+
+/* Case Study Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background-color: rgba(17, 19, 16, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-dialog {
+  background-color: var(--paper);
+  color: var(--obsidian);
+  width: 100%;
+  max-width: 920px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 3rem;
+  border: 1px solid var(--obsidian);
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid rgba(17, 19, 16, 0.2);
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-top: 0.5rem;
+}
+
+.modal-close-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  border: 1px solid var(--obsidian);
+  padding: 0.55rem 0.85rem;
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+}
+
+.modal-close-btn:hover {
+  background-color: var(--obsidian);
+  color: var(--paper);
+}
+
+.modal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.modal-section-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--concrete-dark);
+  margin-bottom: 0.5rem;
+}
+
+.modal-section-text {
+  line-height: 1.65;
+  font-size: 0.98rem;
+}
+
+.modal-section-reflection {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   Chapter 04 — The Evidence
+   ========================================================= */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 3rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.filter-btn {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--border-strong);
+  color: var(--muted);
+  transition: all 0.25s ease;
+}
+
+.filter-btn:hover {
+  color: var(--text);
+}
+
+.filter-btn.active {
+  border-color: var(--acid-lime);
+  background-color: var(--acid-lime);
+  color: var(--obsidian);
+  font-weight: 500;
+}
+
+.evidence-list .evidence-row {
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.evidence-left {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+}
+
+.evidence-num {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--acid-lime);
+}
+
+.evidence-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+  font-weight: 500;
+}
+
+.evidence-org {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 0.35rem;
+}
+
+.evidence-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* =========================================================
+   Chapter 05 — The Philosophy
+   ========================================================= */
+.ch05-headline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3rem, 7.5vw, 6.5rem);
+  line-height: 0.93;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  margin-top: 2rem;
+  margin-bottom: 4.5rem;
+  max-width: 1050px;
+}
+
+.principles-list {
+  border-top: 1px solid var(--border);
+  padding-top: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.principle-row {
+  display: grid;
+  grid-template-columns: 2fr 5fr 5fr;
+  gap: 1.5rem;
+  align-items: baseline;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.principle-num {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  letter-spacing: 0.14em;
+}
+
+.principle-title {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.principle-desc {
+  font-size: 1.12rem;
+  line-height: 1.65;
+  opacity: 0.82;
+}
+
+/* =========================================================
+   Chapter 06 — The Next Chapter
+   ========================================================= */
+.ch06-headline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3rem, 7.5vw, 6.5rem);
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  margin-top: 2rem;
+  max-width: 1080px;
+}
+
+.ch06-sub {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.45rem, 2.6vw, 2.1rem);
+  margin-top: 2rem;
+  max-width: 700px;
+  opacity: 0.88;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin-top: 4rem;
+}
+
+.contact-card {
+  border: 1px solid var(--border-strong);
+  padding: 1.6rem;
+  min-height: 145px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.25s ease;
+}
+
+.contact-card:hover {
+  border-color: var(--acid-lime);
+  background-color: var(--acid-lime);
+  color: var(--obsidian);
+}
+
+.contact-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  opacity: 0.75;
+}
+
+.contact-card-value {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 500;
+  word-break: break-word;
+  margin-top: 1.25rem;
+}
+
+.closing-bar {
+  margin-top: 4.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.closing-text {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.back-start-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--acid-lime);
+}
+
+.back-start-link:hover {
+  text-decoration: underline;
+}

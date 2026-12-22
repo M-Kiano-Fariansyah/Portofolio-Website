@@ -1,0 +1,118 @@
+/* =========================================================
+   THE UNFINISHED JOURNEY — Responsive Design
+   ========================================================= */
+
+/* Tablet (<= 1024px) */
+@media (max-width: 1024px) {
+  .container,
+  .nav-container,
+  .overlay-header,
+  .overlay-nav,
+  .chapter-footer-inner {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .hero-bottom-grid,
+  .ch01-header-grid,
+  .timeline-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-cta-wrap {
+    justify-content: flex-start;
+  }
+
+  .timeline-card {
+    padding: 2.25rem;
+  }
+
+  .principle-row {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .contact-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile (<= 768px) */
+@media (max-width: 768px) {
+  .nav-actions {
+    gap: 0.75rem;
+  }
+
+  .chapter-indicator {
+    display: none;
+  }
+
+  .overlay-link {
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .overlay-link-left {
+    gap: 1.25rem;
+  }
+
+  .overlay-link-right {
+    width: 100%;
+    justify-content: space-between;
+    padding-left: 2.25rem;
+  }
+
+  .overlay-desc {
+    text-align: left;
+  }
+
+  .projects-grid,
+  .modal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card.offset {
+    margin-top: 0;
+  }
+
+  .modal-backdrop {
+    padding: 1rem;
+  }
+
+  .modal-dialog {
+    padding: 1.5rem;
+  }
+
+  .modal-header {
+    flex-direction: column;
+  }
+
+  .accordion-left {
+    gap: 1.25rem;
+  }
+
+  .accordion-panel {
+    padding-left: 0;
+  }
+
+  .evidence-row {
+    flex-direction: column;
+  }
+
+  .evidence-right {
+    padding-left: 2.5rem;
+  }
+
+  .chapter-footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-phase {
+    display: none;
+  }
+}

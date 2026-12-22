@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE UNFINISHED JOURNEY — Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="theme-dark">
+  <!-- Subtle Editorial Grain Texture -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Persistent Navigation Bar -->
+  <header id="navbar" class="navbar">
+    <div class="nav-container">
+      <a href="#/chapter/00" class="nav-brand" data-route="00">
+        <span class="brand-dot"></span>
+        <span data-i18n="brand">THE UNFINISHED JOURNEY</span>
+      </a>
+
+      <div class="nav-actions">
+        <span id="chapter-indicator" class="chapter-indicator">00 / 06</span>
+
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button id="lang-en" class="lang-btn active" data-lang="en" aria-label="Switch to English">EN</button>
+          <button id="lang-id" class="lang-btn" data-lang="id" aria-label="Ganti ke Bahasa Indonesia">ID</button>
+        </div>
+
+        <button id="open-overlay-btn" class="chapters-btn" aria-haspopup="dialog" aria-controls="chapter-overlay">
+          <span data-i18n="chapters_btn">CHAPTERS</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Screen Editorial Chapter Navigation Overlay -->
+  <div id="chapter-overlay" class="chapter-overlay" role="dialog" aria-modal="true" aria-label="Chapter Navigation" hidden>
+    <div class="overlay-header">
+      <span class="overlay-title">THE UNFINISHED JOURNEY — INDEX</span>
+      <button id="close-overlay-btn" class="overlay-close-btn">
+        <span data-i18n="close_btn">CLOSE</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="overlay-nav">
+      <ul id="overlay-chapter-list" class="overlay-list">
+        <!-- Populated dynamically by js/navigation.js -->
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Main Dynamic Content Container -->
+  <main id="app-main" class="app-main" aria-live="polite">
+    <!-- Active chapter renders here -->
+  </main>
+
+  <!-- Case Study Modal (Chapter 03) -->
+  <div id="case-study-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div id="modal-content" class="modal-dialog">
+      <!-- Populated dynamically by js/chapters.js -->
+    </div>
+  </div>
+
+  <!-- Vanilla JS ES6+ Modules (order matters for non-server file:// compatibility) -->
+  <script src="js/language.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/chapters.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
